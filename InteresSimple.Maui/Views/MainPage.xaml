@@ -1,5 +1,12 @@
 <ContentPage x:Class="InteresSimple.Maui.Views.MainPage"
+             xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewmodel="clr-namespace:InteresSimple.Maui.ViewModels"
+             xmlns:vm="clr-namespace:InteresSimple.Maui.ViewModels"
              Title="Interés Simple">
+    <ContentPage.BindingContext>
+        <viewmodel:MainViewModel/>
+    </ContentPage.BindingContext>
     <VerticalStackLayout
         Spacing="15"
         Padding="10">
@@ -17,7 +24,7 @@
                     VerticalOptions="Center"/>
                 <Entry
                     Grid.Column="1"
-                    x:Name="MontoInicialEntry"
+                    Text="{Binding Path=MontoInicial}"
                     Keyboard="Numeric"
                     Placeholder="1000"/>
                 <Label
@@ -29,6 +36,7 @@
                 <Entry
                     Grid.Column="1"
                     Grid.Row="1"
+                    Text="{Binding Path=TasaInteres}"
                     x:Name="TasaInteresEntry"
                     Keyboard="Numeric"
                     Placeholder="15"/>
@@ -42,6 +50,7 @@
                     Grid.Column="1"
                     Grid.Row="2"
                     x:Name="DuracionEntry"
+                    Text="{Binding Path=DuracionAños}"
                     Keyboard="Numeric"
                     Placeholder="4"/>
                 
@@ -52,9 +61,11 @@
             HorizontalOptions="Center"
             Spacing="15">
             <Button
-                Text="Calcular"/>
+                Text="Calcular"
+                Command="{Binding Path=CalcularCommand}"/>
             <Button
-                Text="Limpiar"/>
+                Text="Limpiar"
+                Command="{Binding Path=LimpiarCommand}"/>
         </HorizontalStackLayout>
         <Border>
             <VerticalStackLayout
@@ -65,12 +76,12 @@
                     Text="Importe del interés anual:"/>
                 <Label
                     HorizontalOptions="Center"
-                    Text="$6,000.00"/>
+                    Text="{Binding Path=ImporteInteres}"/>
                 <Label
                     Text="Importe total del prestamo al final del periodo:"/>
                 <Label
                     HorizontalOptions="Center"
-                    Text="$16,000.00"/>
+                    Text="{Binding Path=ImporteTotal}"/>
             </VerticalStackLayout>
         </Border>
     </VerticalStackLayout>

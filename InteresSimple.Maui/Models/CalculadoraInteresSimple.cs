@@ -6,14 +6,14 @@ namespace InteresSimple.Maui.Models
 {
     public static class CalculadoraInteresSimple
     {
-        public static decimal CalcularInteresDelPeriodo(decimal montoInicial, decimal tasaInteresPorcentaje, decimal duracionAnios)
+        public static decimal CalcularInteresDelPeriodo(decimal montoInicial, decimal tasaInteresPorcentaje, decimal duracionAños)
         {
             decimal tasaEnFraccion = tasaInteresPorcentaje / 100m;
-            return montoInicial * tasaEnFraccion * duracionAnios;
+            return montoInicial * tasaEnFraccion * duracionAños;
         }
-        public static decimal CalcularImporteTotalPagado(decimal montoInicial, decimal tasaInteresPorcentaje, decimal duracionAnios)
+        public static decimal CalcularImporteTotalPagado(decimal montoInicial, decimal importeInteres)
         {
-            return montoInicial + CalcularInteresDelPeriodo(montoInicial, tasaInteresPorcentaje, duracionAnios);
+            return montoInicial + importeInteres;
         }
     }
 }
