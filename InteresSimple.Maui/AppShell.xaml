@@ -1,0 +1,11 @@
+<Shell
+    x:Class="InteresSimple.Maui.AppShell"
+    xmlns:local="clr-namespace:InteresSimple.Maui.Views"
+    Title="InteresSimple.Maui">
+
+    <ShellContent
+        Title="Home"
+        ContentTemplate="{DataTemplate local:MainPage}"
+        Route="MainPage" />
+
+</Shell>
